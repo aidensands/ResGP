@@ -1,0 +1,20 @@
+[project]
+name = "gp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Aiden Sands", email = "aiden.sands@uconn.edu" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jax>=0.12.2",
+    "numpyro>=0.23.0",
+]
+
+[project.scripts]
+gp = "gp:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
