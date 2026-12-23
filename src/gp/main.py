@@ -1,15 +1,25 @@
 from pathlib import Path
+from pyexpat import model
 
 import jax
 import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import pandas as pd
+from numpyro.infer import SVI, TraceEnum_ELBO
+from numpyro.infer.autoguide import AutoNormal
+from numpyro.optim import Adam
 from qbstyles import mpl_style
 from sklearn.decomposition import PCA
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
+# pyrefly: ignore[missing-module-attribute]
+from gp import ResGP, tanimoto_matrix_vmap
+
 mpl_style(dark=True)
+jax.config.update("jax_enable_x64", True)
+
+
 
 def load_responses(path:str)-> pd.DataFrame:
     return pd.read_csv(path, sep='\t', low_memory=False)
@@ -76,9 +86,17 @@ def main():
         expression=expression
     )
 
-    print(train_df.head())
-    print(x1)
-    print(x2.head())
+    
+    prngkey = jax.random.key(42)
+
+    svi = SVI(
+        model=ResGP,
+        guide=AutoNormal(ResGP),
+        optim=Adam(lr=0.001),
+        loss=TraceEnum_ELBO()
+    )
+
+    svi.run(prngkey, 5000)
 
 if __name__ == "__main__":
     main()
