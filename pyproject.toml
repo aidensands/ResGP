@@ -10,6 +10,17 @@ requires-python = ">=3.14"
 dependencies = [
     "jax>=0.12.2",
     "numpyro>=0.23.0",
+    "pandas>=3.1.2",
+    "qbstyles>=0.1.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+]
+
+[tool.pyrefly]
+project-includes = [
+    "**/*.py*",
+    "**/*.ipynb",
 ]
 
 [project.scripts]
