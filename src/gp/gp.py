@@ -4,7 +4,6 @@ import numpyro
 import numpyro.distributions as dist
 
 
-@jax.jit
 def tanimoto_kernel(a, b):
     """Tanimoto drug kernel function, pure functional for jit compilation"""
     num = jnp.sum(a*b)
@@ -20,7 +19,6 @@ def tanimoto_matrix_vmap(A):
     one_vs_all = jax.vmap(tanimoto_kernel, in_axes=(None, 0))
     return jax.vmap(one_vs_all, in_axes=(0, None))(A, A)
 
-@jax.jit
 def rbf_kernel(xi, xj, l):
     """RBF Kernel function, pure functional for jit compilation"""
     diff = xi - xj
@@ -43,6 +41,7 @@ def ResGP(X, k2, cell_idx, drug_idx, y: jax.Array | None = None):
     k1 = rbf_matrix(X, lengthscale)
     K_y = sigma**2 * k1[cell_idx[:, None], cell_idx[None, :]] * k2[drug_idx[:, None], drug_idx[None, :]] + (sigman**2 + 1e-6) * jnp.eye(N)
 
+    # pyrefly: ignore[unused-variable]
     obs = numpyro.sample('obs', dist.MultivariateNormal(jnp.zeros(N), covariance_matrix=K_y), obs=y)
 
 
